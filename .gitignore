@@ -1,0 +1,56 @@
+# =========================
+# 🔧 BUILD & BINARIES
+# =========================
+bin/
+obj/
+
+# =========================
+# 🧑‍💻 USER / IDE FILES
+# =========================
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+.vscode/
+.idea/
+
+# =========================
+# 🗄️ DATABASES (SQLite)
+# =========================
+*.db
+*.sqlite
+*.sqlite3
+
+# =========================
+# 🔐 SECRETS & CONFIG
+# =========================
+appsettings.Development.json
+appsettings.*.local.json
+.env
+
+# =========================
+# 📦 NUGET
+# =========================
+*.nupkg
+packages/
+
+# =========================
+# 🧪 TEST / COVERAGE
+# =========================
+TestResults/
+coverage/
+
+# =========================
+# 📝 LOGS
+# =========================
+*.log
+
+# =========================
+# 💻 OS FILES
+# =========================
+.DS_Store
+Thumbs.db
+
+
+.agent/
