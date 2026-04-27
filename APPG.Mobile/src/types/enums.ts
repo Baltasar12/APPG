@@ -1,0 +1,12 @@
+export enum Role {
+  CLIENT = 'CLIENT',
+  PROFESSIONAL = 'PROFESSIONAL'
+}
+
+export enum BookingStatus {
+  PENDING = 'PENDING',
+  ACCEPTED = 'ACCEPTED',
+  REJECTED = 'REJECTED',
+  CANCELLED = 'CANCELLED',
+  COMPLETED = 'COMPLETED'
+}

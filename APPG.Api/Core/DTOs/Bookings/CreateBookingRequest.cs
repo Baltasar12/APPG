@@ -5,7 +5,7 @@ namespace APPG.Api.Core.DTOs.Bookings;
 public class CreateBookingRequest
 {
     [Required]
-    public Guid ProfessionalId { get; set; }
+    public Guid ProfessionalProfileId { get; set; }
     
     [Required]
     [MaxLength(1000)]

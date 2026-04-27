@@ -59,7 +59,10 @@ public class BookingService : IBookingService
         if (request.ScheduledDate <= DateTime.UtcNow)
             throw new ValidationException("Scheduled date must be in the future");
 
-        var profInfo = await _professionalRepository.GetByIdWithDetailsAsync(request.ProfessionalId, cancellationToken);
+        Console.WriteLine($"Incoming ID: {request.ProfessionalProfileId}");
+        var profInfo = await _professionalRepository.GetByIdWithDetailsAsync(request.ProfessionalProfileId, cancellationToken);
+        Console.WriteLine($"Found: {profInfo != null}");
+        
         if (profInfo == null)
             throw new ValidationException("Invalid professional ID");
 
@@ -180,7 +183,8 @@ public class BookingService : IBookingService
             Status = booking.Status,
             ScheduledDate = booking.ScheduledDate,
             CreatedAt = booking.CreatedAt,
-            UpdatedAt = booking.UpdatedAt
+            UpdatedAt = booking.UpdatedAt,
+            HasReview = booking.Review != null
         };
     }
 }

@@ -56,7 +56,8 @@ public class BookingRepository : IBookingRepository
                 Status = b.Status,
                 ScheduledDate = b.ScheduledDate,
                 CreatedAt = b.CreatedAt,
-                UpdatedAt = b.UpdatedAt
+                UpdatedAt = b.UpdatedAt,
+                HasReview = b.Review != null
             })
             .ToListAsync(cancellationToken);
 
@@ -66,7 +67,9 @@ public class BookingRepository : IBookingRepository
     public async Task<Booking?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         // NO TIENE AsNoTracking() de diseño para ser utilizado en transiciones de mutacion seguras
-        return await _context.Bookings.FirstOrDefaultAsync(b => b.Id == id, cancellationToken);
+        return await _context.Bookings
+            .Include(b => b.Review)
+            .FirstOrDefaultAsync(b => b.Id == id, cancellationToken);
     }
 
     public async Task CreateAsync(Booking booking, CancellationToken cancellationToken = default)
